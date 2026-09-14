@@ -43,10 +43,13 @@ npm run dev
 
 The admin portal lives at `http://localhost:3000/admin/login`.
 
-> **Demo mode:** if you run `NEXT_PUBLIC_DEMO_MODE=true` *without* Supabase
-> credentials, `/admin/dashboard` renders representative sample data so the
-> portal can be previewed before a Supabase project exists. Production should
-> always run against live Supabase data (leave demo mode off).
+> **Demo mode:** run `NEXT_PUBLIC_DEMO_MODE=true` *without* Supabase
+> credentials for a fully interactive preview — sign in at `/admin/login`
+> with `demo@innomarkstech.co.za` / `demo-password` and explore the seeded
+> sample leads: submit the public form, open a lead, change its status,
+> filter and sort the dashboard. Everything works in-memory (nothing is
+> persisted across restarts). Production should always run against live
+> Supabase data (leave demo mode off).
 
 ---
 
@@ -99,7 +102,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `EMAIL_FROM` | — | Verified Resend sender, e.g. `Innomarks Tech <notifications@innomarkstech.co.za>` |
 | `LEAD_NOTIFICATION_EMAIL` | — | Inbox for notifications (default: `info@innomarkstech.co.za`) |
 | `WEB3FORMS_ACCESS_KEY` | — | Alternative email provider (see below) |
-| `NEXT_PUBLIC_DEMO_MODE` | — | `true` to preview the dashboard with sample data when Supabase isn't configured |
+| `NEXT_PUBLIC_DEMO_MODE` | — | `true` to run a fully interactive preview with sample leads and demo login when Supabase isn't configured (defaults off) |
 
 The same variables must be added in Vercel under
 **Project → Settings → Environment Variables**.
