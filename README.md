@@ -74,7 +74,19 @@ The admin portal lives at `http://localhost:3000/admin/login`.
    - indexes for status filtering and date sorting,
    - an `updated_at` trigger.
 
-### 3. Create an admin user
+### 3. (Optional) Seed a few sample rows
+
+Want something to show on the dashboard right away, before real submissions
+arrive? Run `supabase/seed.sql` in the SQL Editor after the schema — it
+inserts 8 realistic sample leads (one per pipeline status, each tagged
+`(Sample)` in the company name, and deliberately different companies from the
+in-app demo mode). It only inserts when the table is empty, so re-running it
+is safe and it never duplicates real submissions.
+
+Remove them later with:
+`delete from leads where company_name like '%(Sample)%';`
+
+### 4. Create an admin user
 
 1. Dashboard → **Authentication → Users → Add user**.
 2. Enter the team member's email + a password (enable "Auto confirm user").
