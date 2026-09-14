@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base layer tweaks                                                   */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    @apply bg-navy-950;
+  }
+
+  /* Keep anchor scrolling clear of the fixed navbar */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Sleeker default selection, on-brand */
+  ::selection {
+    @apply bg-accent-500/30 text-white;
+  }
+
+  /* Slim, dark scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070b15;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2942;
+    border-radius: 9999px;
+    border: 2px solid #070b15;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a3757;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable component classes                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Gradient text for display headings */
+  .text-gradient {
+    @apply bg-accent-gradient bg-clip-text text-transparent;
+  }
+
+  /* Primary CTA — electric blue/cyan */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           text-sm font-semibold text-navy-950 transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950
+           bg-accent-gradient shadow-glow
+           hover:shadow-[0_0_60px_-10px_rgba(6,182,212,0.6)] hover:brightness-110
+           active:scale-[0.98];
+  }
+
+  /* Secondary/ghost CTA */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-navy-500/70 bg-navy-800/40
+           px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur
+           transition-all duration-200 hover:border-accent-500/60 hover:bg-navy-700/60 hover:text-white
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950
+           active:scale-[0.98];
+  }
+
+  /* Section heading eyebrow */
+  .eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-accent-500/10
+           px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent-300;
+  }
+
+  /* Card surface used across marketing + admin */
+  .card {
+    @apply rounded-2xl border border-navy-600/60 bg-navy-800/50 shadow-card backdrop-blur-sm;
+  }
+
+  /* Form control */
+  .input {
+    @apply w-full rounded-lg border border-navy-500/70 bg-navy-900/70 px-3.5 py-2.5 text-sm text-slate-100
+           placeholder:text-slate-500 transition-colors duration-150
+           focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500;
+  }
+
+  .input-error {
+    @apply border-red-500/70 focus:border-red-500 focus:ring-red-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-200;
+  }
+
+  .error-text {
+    @apply mt-1.5 text-xs font-medium text-red-400;
+  }
+}
