@@ -1,5 +1,8 @@
 import { cookies } from "next/headers";
-import { createServerClient } from "@supabase/ssr";
+import {
+  createServerClient,
+  type CookieMethodsServer,
+} from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
@@ -23,7 +26,7 @@ export async function createClient(): Promise<SupabaseClient> {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet: Parameters<NonNullable<CookieMethodsServer["setAll"]>>[0]) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options)

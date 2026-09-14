@@ -22,6 +22,24 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
     let active = true;
 
     async function check() {
+      // Demo mode (no Supabase configured): a demo session cookie stands in
+      // for a real auth session so the portal can be previewed.
+      const demoMode =
+        process.env.NEXT_PUBLIC_DEMO_MODE === "true" &&
+        !process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+      if (demoMode) {
+        const demoSession = document.cookie
+          .split("; ")
+          .some((c) => c.startsWith("innomarks_demo_session="));
+        if (demoSession) {
+          setState("allowed");
+          return;
+        }
+        router.replace("/admin/login");
+        return;
+      }
+
       const supabase = createClient();
       const {
         data: { session },

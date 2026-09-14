@@ -24,8 +24,17 @@ export default function AdminHeader({
   async function handleLogout() {
     setSigningOut(true);
     try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
+      // Demo mode: drop the demo session cookie.
+      if (
+        process.env.NEXT_PUBLIC_DEMO_MODE === "true" &&
+        !process.env.NEXT_PUBLIC_SUPABASE_URL
+      ) {
+        document.cookie =
+          "innomarks_demo_session=; path=/; max-age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      } else {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      }
       // Clear client cache and land on login.
       router.replace("/admin/login");
       router.refresh();

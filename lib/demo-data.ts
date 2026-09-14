@@ -1,13 +1,18 @@
-import type { Lead } from "@/types/lead";
+import type { Lead, LeadStatus } from "@/types/lead";
 
 /**
- * Demo leads — ONLY used when NEXT_PUBLIC_DEMO_MODE=true and no Supabase
- * environment variables are configured (e.g. staging previews before the
- * client provisions their Supabase project). The production dashboard always
- * reads from Supabase.
+ * In-memory demo store — ONLY used when NEXT_PUBLIC_DEMO_MODE=true and no
+ * Supabase environment variables are configured (e.g. staging previews before
+ * the client provisions their Supabase project).
  *
- * Dates are generated relative to "now" so the demo always looks fresh.
+ * This lets the whole flow be evaluated end-to-end without credentials:
+ * form → /api/leads → dashboard → status changes.
+ *
+ * ⚠️ Data lives in the server process memory: it resets on restart/redeploy
+ *    and is NOT shared between serverless instances. Production always runs
+ *    against live Supabase data (demo mode stays off).
  */
+
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 
@@ -15,7 +20,19 @@ function daysAgo(days: number, hours = 0): string {
   return new Date(Date.now() - days * DAY - hours * HOUR).toISOString();
 }
 
-export const DEMO_LEADS: Lead[] = [
+function uuid(): string {
+  // crypto.randomUUID is available in Node 18+/Edge; fallback for safety.
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+const SEED_LEADS: Lead[] = [
   {
     id: "a1b2c3d4-0001-4000-8000-000000000001",
     company_name: "Meridian Logistics (Pty) Ltd",
@@ -129,3 +146,92 @@ export const DEMO_LEADS: Lead[] = [
     created_at: daysAgo(44),
   },
 ];
+
+/**
+ * Demo store — anchored on globalThis so all route bundles share ONE instance.
+ *
+ * Why globalThis? In development (and on serverless) Next.js compiles each
+ * route into a separate bundle with its own copy of this module. A plain
+ * module-scoped `let` would give every route its own private store, and a
+ * lead submitted via /api/leads would be invisible to the dashboard. Pinning
+ * the array on the global object makes the demo behave like a real shared
+ * backend on a single server instance (preview deploys, `next start`).
+ */
+function getStore(): Lead[] {
+  const g = globalThis as typeof globalThis & {
+    __innomarksDemoStore?: Lead[];
+  };
+  if (!g.__innomarksDemoStore) {
+    g.__innomarksDemoStore = SEED_LEADS.map((l) => ({ ...l }));
+  }
+  return g.__innomarksDemoStore;
+}
+
+/** Demo login credentials (documented in the login page + README). */
+export const DEMO_CREDENTIALS = {
+  email: "demo@innomarkstech.co.za",
+  password: "demo-password",
+} as const;
+
+export function isDemoAuthEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+}
+
+/** Demo sign-in: accepts the documented demo credentials only. */
+export function demoSignIn(email: string, password: string): boolean {
+  return (
+    email.trim().toLowerCase() === DEMO_CREDENTIALS.email &&
+    password === DEMO_CREDENTIALS.password
+  );
+}
+
+/** All demo leads, newest first. */
+export function listDemoLeads(): Lead[] {
+  return [...getStore()].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+/** Fetch a single demo lead by id. */
+export function getDemoLead(id: string): Lead | undefined {
+  return getStore().find((l) => l.id === id);
+}
+
+/**
+ * Insert a new demo lead (from /api/leads when in demo mode).
+ * Returns the created row (id + timestamps generated here).
+ */
+export function insertDemoLead(
+  input: Omit<Lead, "id" | "status" | "created_at">
+): Lead {
+  const lead: Lead = {
+    ...input,
+    id: uuid(),
+    status: "New",
+    created_at: new Date().toISOString(),
+  };
+  getStore().unshift(lead);
+  return lead;
+}
+
+/** Update a demo lead's status; returns the updated row or null. */
+export function updateDemoLeadStatus(
+  id: string,
+  status: LeadStatus
+): Lead | null {
+  const lead = getStore().find((l) => l.id === id);
+  if (!lead) return null;
+  lead.status = status;
+  return lead;
+}
+
+/** Demo-mode flag used by server components (demo requires no Supabase env). */
+export function demoModeActive(): boolean {
+  return (
+    process.env.NEXT_PUBLIC_DEMO_MODE === "true" &&
+    !process.env.NEXT_PUBLIC_SUPABASE_URL
+  );
+}
+
+/** Back-compat export for the constant previously imported by pages. */
+export const DEMO_LEADS = SEED_LEADS;

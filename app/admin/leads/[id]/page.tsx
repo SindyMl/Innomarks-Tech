@@ -5,7 +5,7 @@ import AdminHeader from "@/components/admin/AdminHeader";
 import StatusBadge from "@/components/admin/StatusBadge";
 import StatusControl from "@/components/admin/StatusControl";
 import { normalizeStatus, type Lead } from "@/types/lead";
-import { DEMO_LEADS } from "@/lib/demo-data";
+import { getDemoLead, demoModeActive } from "@/lib/demo-data";
 
 /**
  * /admin/leads/[id] — full lead details (including Scope of Work) and the
@@ -14,37 +14,36 @@ import { DEMO_LEADS } from "@/lib/demo-data";
  * Server component: loads the row, renders metadata + scope, and hands the
  * status dropdown to the interactive StatusControl client component, which
  * writes updates straight back to Supabase.
+ *
+ * Demo mode: when NEXT_PUBLIC_DEMO_MODE=true and Supabase isn't configured,
+ * the detail page reads from the in-memory demo store instead.
  */
 export const dynamic = "force-dynamic";
-
-const SUPABASE_CONFIGURED = () =>
-  Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
-
-const DEMO_MODE = () =>
-  process.env.NEXT_PUBLIC_DEMO_MODE === "true" && !SUPABASE_CONFIGURED();
 
 export default async function LeadDetailPage({
   params,
 }: {
   params: { id: string };
 }) {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const demo = DEMO_MODE();
-  if (!user && !demo) redirect("/admin/login");
+  const demo = demoModeActive();
 
   let lead: Lead | null = null;
+  let userEmail: string | null = null;
 
   if (demo) {
-    lead = DEMO_LEADS.find((l) => l.id === params.id) ?? null;
+    // No Supabase session exists in demo mode — the demo cookie (checked by
+    // middleware + AuthGuard) authorises access.
+    lead = getDemoLead(params.id) ?? null;
+    userEmail = "demo@innomarkstech.co.za";
   } else {
+    const supabase = await createClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) redirect("/admin/login");
+    userEmail = user.email ?? null;
+
     const { data } = await supabase
       .from("leads")
       .select(
@@ -67,7 +66,13 @@ export default async function LeadDetailPage({
   });
 
   /** Compact metadata rows shared by the detail grid. */
-  const meta = [
+  type MetaRow = {
+    label: string;
+    value: React.ReactNode;
+    hint?: string;
+  };
+
+  const meta: MetaRow[] = [
     { label: "Contact", value: lead.contact_name },
     {
       label: "Email",
@@ -96,12 +101,12 @@ export default async function LeadDetailPage({
       value: `${lead.source}${lead.source_detail ? ` — ${lead.source_detail}` : ""}`,
     },
     { label: "Date submitted", value: submittedLabel },
-  ] as const;
+  ];
 
   return (
     <div className="min-h-screen bg-navy-950">
       <AdminHeader
-        userEmail={demo ? "demo@innomarkstech.co.za" : user?.email}
+        userEmail={userEmail}
         title={`${lead.company_name} — Lead`}
         subtitle="Lead detail"
       />

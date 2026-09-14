@@ -31,13 +31,28 @@ export default function StatusControl({
     setError(null);
 
     try {
-      const supabase = createClient();
-      const { error: updateError } = await supabase
-        .from("leads")
-        .update({ status: next })
-        .eq("id", leadId);
+      // Demo mode (no Supabase configured): write to the demo store via the
+      // API route. Production path below uses the Supabase client directly.
+      const demoMode =
+        process.env.NEXT_PUBLIC_DEMO_MODE === "true" &&
+        !process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-      if (updateError) throw updateError;
+      if (demoMode) {
+        const res = await fetch(`/api/leads/${leadId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: next }),
+        });
+        if (!res.ok) throw new Error(`Demo update failed (${res.status})`);
+      } else {
+        const supabase = createClient();
+        const { error: updateError } = await supabase
+          .from("leads")
+          .update({ status: next })
+          .eq("id", leadId);
+
+        if (updateError) throw updateError;
+      }
 
       // Refresh server components so the whole page reflects the new status.
       router.refresh();
