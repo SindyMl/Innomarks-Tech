@@ -6,8 +6,10 @@ import {
   SOURCES,
   TIMELINES,
   validateLeadInput,
+  type Lead,
   type LeadInput,
 } from "@/types/lead";
+import { sendLeadNotification } from "@/lib/email";
 
 /**
  * Project Discovery lead capture form.
@@ -109,6 +111,17 @@ export default function LeadForm() {
         throw new Error(
           data?.error ?? "Something went wrong submitting your request."
         );
+      }
+
+      // Fire the notification email from the browser. Web3Forms' free plan
+      // only accepts client-side submissions, so this runs here rather than
+      // server-side. It never blocks the confirmation — a notification
+      // failure must not turn a successful submission into an error.
+      const { lead } = (await res.json().catch(() => ({}))) as {
+        lead?: Lead;
+      };
+      if (lead) {
+        void sendLeadNotification(lead);
       }
 
       setStatus("success");

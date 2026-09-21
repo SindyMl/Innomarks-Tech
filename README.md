@@ -18,7 +18,7 @@ Built with **Next.js 14 (App Router) + TypeScript + Tailwind CSS + Supabase
 - [Quick start](#quick-start)
 - [Supabase setup](#supabase-setup)
 - [Environment variables](#environment-variables)
-- [Email notifications (Resend / Web3Forms)](#email-notifications-resend--web3forms)
+- [Email notifications (Web3Forms)](#email-notifications-web3forms)
 - [Project structure](#project-structure)
 - [Admin portal](#admin-portal)
 - [Deploying to Vercel](#deploying-to-vercel)
@@ -110,10 +110,9 @@ Copy `.env.example` to `.env.local` and fill in:
 | `NEXT_PUBLIC_SUPABASE_URL` | ✅ | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅ | Supabase anon/public key |
 | `SUPABASE_SERVICE_ROLE_KEY` | ⚠️ | Server-only secret that bypasses RLS. Not needed for normal operation — reserved for future admin scripts. **Never expose to the browser.** |
-| `RESEND_API_KEY` | — | Enables real lead notification emails. Empty ⇒ stub mode (logged, not sent). |
-| `EMAIL_FROM` | — | Verified Resend sender, e.g. `Innomarks Tech <notifications@innomarkstech.co.za>` |
-| `LEAD_NOTIFICATION_EMAIL` | — | Inbox for notifications (default: `info@innomarkstech.co.za`) |
-| `WEB3FORMS_ACCESS_KEY` | — | Alternative email provider (see below) |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | — | Enables real lead notification emails via Web3Forms. Public by design. Empty ⇒ stub mode (logged, not sent). |
+| `NEXT_PUBLIC_WEB3FORMS_ENDPOINT` | — | Web3Forms submission endpoint (default: `https://api.web3forms.com/submit`) |
+| `NEXT_PUBLIC_EMAIL_FROM_NAME` | — | Friendly sender name on the notification email (default: `Innomarks Tech Website`) |
 | `NEXT_PUBLIC_DEMO_MODE` | — | `true` to run a fully interactive preview with sample leads and demo login when Supabase isn't configured (defaults off) |
 
 The same variables must be added in Vercel under
@@ -121,22 +120,28 @@ The same variables must be added in Vercel under
 
 ---
 
-## Email notifications (Resend / Web3Forms)
+## Email notifications (Web3Forms)
 
 `lib/email.ts` sends a notification whenever a lead is submitted:
 
-- **With `RESEND_API_KEY` set** → sends a real email through Resend.
+- **With `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` set** → sends a real email through
+  Web3Forms.
 - **Without it** → stub mode: the submission succeeds, and the email content
-  is logged to the server console. Perfect for local dev and preview deploys.
+  is logged to the browser console. Perfect for local dev and preview deploys.
 
-**Resend setup:** create an API key at
-[resend.com/api-keys](https://resend.com/api-keys), verify your domain, then
-set `RESEND_API_KEY` + `EMAIL_FROM` (e.g.
-`Innomarks Tech <notifications@innomarkstech.co.za>`).
+> **Why client-side?** Web3Forms' free plan only accepts submissions from a
+> browser context — server-side POSTs are rejected with *"Use our API in
+> client side or contact support with server IP address (Pro plan is
+> required)."* So the lead is stored server-side (Supabase) as usual, and the
+> notification is fired from the browser in `components/marketing/LeadForm.tsx`
+> after a successful submit. The access key is public by design (it's embedded
+> in HTML forms), which is why it uses the `NEXT_PUBLIC_` prefix.
 
-**Web3Forms alternative:** grab an access key at
-[web3forms.com](https://web3forms.com) and swap the Resend call as documented
-in the code comments in `lib/email.ts` (a 6-line change).
+**Web3Forms setup:** grab an access key at
+[web3forms.com](https://web3forms.com) (create a form, copy the key), then set
+`NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in your environment. Optionally set
+`NEXT_PUBLIC_EMAIL_FROM_NAME` for the sender label. Web3Forms relays each
+submission as an email to the inbox tied to your access key.
 
 ---
 
@@ -166,7 +171,7 @@ components/
 lib/
   supabase/client.ts           → browser client (anon key)
   supabase/server.ts           → server client (cookie-bound)
-  email.ts                     → Resend/Web3Forms notification (stub-safe)
+  email.ts                     → Web3Forms notification (stub-safe)
   demo-data.ts                 → sample leads for demo mode only
 types/lead.ts                  → shared Lead type + validation + status constants
 supabase/schema.sql            → table, RLS policies, indexes, triggers
@@ -249,7 +254,7 @@ keep it green before deploying.
 Per the brief, these are placeholders pending real content:
 
 - **Team bios** in `components/marketing/Team.tsx` (generic profiles, no photos)
-- **Email API key** (`RESEND_API_KEY`) — the stub handles this gracefully
+- **Email API key** (`NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`) — the stub handles this gracefully
 - **Social links** in the footer point at expected profile URLs
 
 ---

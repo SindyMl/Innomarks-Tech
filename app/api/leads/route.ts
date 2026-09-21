@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { sendLeadNotification } from "@/lib/email";
 import {
   demoModeActive,
   insertDemoLead,
@@ -18,12 +17,13 @@ import {
  *  1. Parse + validate the JSON body (same rules as the client form).
  *  2. Insert into the Supabase `leads` table via the server client (anon
  *     role → RLS "Public can insert leads" policy applies).
- *  3. Fire the notification email stub (Resend when configured, logged
- *     otherwise) — never blocks or fails the request.
- *  4. Return the created lead so the client can show a confirmation.
+ *  3. Return the created lead so the client can show a confirmation.
  *
- * Keeping this in a Route Handler (rather than inserting directly from the
- * browser) gives one place to validate, normalise, and notify.
+ * NOTE — notification email: Web3Forms' free plan only accepts client-side
+ * (browser) submissions, so the notification is fired from the browser in
+ * components/marketing/LeadForm.tsx *after* this handler returns success.
+ * Keeping the insert here (rather than in the browser) gives one place to
+ * validate and normalise, and keeps the Supabase anon key server-side.
  */
 export async function POST(request: NextRequest) {
   // ---- 1. Parse & validate -------------------------------------------------
@@ -124,14 +124,8 @@ export async function POST(request: NextRequest) {
     lead = { ...data, status: normalizeStatus(data.status) };
   }
 
-  // ---- 3. Notification email (stub-safe) ------------------------------------
-  // Deliberately not awaited-fatal: a notification failure must never
-  // turn a successful submission into an error for the visitor.
-  const emailResult = await sendLeadNotification(lead);
-  if (!emailResult.sent && !emailResult.stubbed) {
-    console.warn("[api/leads] Lead stored, but notification email failed.");
-  }
-
-  // ---- 4. Done ---------------------------------------------------------------
+  // ---- 3. Done ---------------------------------------------------------------
+  // The notification email is sent client-side (Web3Forms free plan requires a
+  // browser context) — see components/marketing/LeadForm.tsx.
   return NextResponse.json({ lead }, { status: 201 });
 }

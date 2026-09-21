@@ -1,50 +1,39 @@
-import { Resend } from "resend";
 import type { Lead } from "@/types/lead";
 
 /**
- * lib/email.ts — lead notification email (stub).
+ * lib/email.ts — lead notification email via Web3Forms (client-side).
  *
- * Intended flow: whenever a new lead lands in Supabase, send a notification
- * email to the Innomarks team via Resend (or Web3Forms — see notes below).
+ * IMPORTANT — why this runs in the browser:
+ *   Web3Forms' free plan only accepts submissions from a client (browser)
+ *   context. Server-side POSTs are rejected with:
+ *     "This method is not allowed. Use our API in client side or contact
+ *      support with server IP address (Pro plan is required)."
+ *   So the notification is fired from the browser (see components/marketing/
+ *   LeadForm.tsx) *after* the lead has been stored server-side. The access key
+ *   is a public, embed-in-HTML key by design, so exposing it via a
+ *   NEXT_PUBLIC_ variable is safe and standard.
  *
- * This module is deliberately written as a *safe stub*:
- *  - If RESEND_API_KEY is configured, it sends a real email through Resend.
- *  - If not, it logs a formatted preview of the email and returns success so
- *    local development and the Vercel preview deploy work without keys.
+ * Behaviour:
+ *  - If NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is set, POSTs the lead to Web3Forms,
+ *    which relays it as an email to the inbox tied to that key.
+ *  - If not, it logs a formatted preview and returns success so local dev and
+ *    preview deploys work without keys.
  *
- * Swapping to Web3Forms instead:
- *  1. Set WEB3FORMS_ACCESS_KEY (and optionally WEB3FORMS_ENDPOINT).
- *  2. Replace the `resend.send()` call with a POST to the Web3Forms endpoint:
- *
- *       await fetch(process.env.WEB3FORMS_ENDPOINT!, {
- *         method: "POST",
- *         headers: { "Content-Type": "application/json", Accept: "application/json" },
- *         body: JSON.stringify({
- *           access_key: process.env.WEB3FORMS_ACCESS_KEY,
- *           subject: subject(lead),
- *           from_name: "Innomarks Tech Website",
- *           ...fields,
- *         }),
- *       });
- *
- * Everything else in this file stays the same.
+ * This module is safe to import from client components: it only uses `fetch`
+ * and NEXT_PUBLIC_ environment variables.
  */
 
-/** Where notifications are sent. Override with LEAD_NOTIFICATION_EMAIL. */
-const NOTIFICATION_TO =
-  process.env.LEAD_NOTIFICATION_EMAIL ?? "info@innomarkstech.co.za";
+/** Web3Forms access key (public by design). Set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY. */
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
-/** Verified Resend sender. Override with EMAIL_FROM (must be domain-verified). */
-const EMAIL_FROM =
-  process.env.EMAIL_FROM ?? "Innomarks Tech Website <onboarding@resend.dev>";
+/** Web3Forms submission endpoint. Override with NEXT_PUBLIC_WEB3FORMS_ENDPOINT. */
+const ENDPOINT =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ENDPOINT ??
+  "https://api.web3forms.com/submit";
 
-/** Single shared instance; created lazily so a missing key never throws at import time. */
-let resend: Resend | null = null;
-function getResend(): Resend | null {
-  if (!process.env.RESEND_API_KEY) return null;
-  if (!resend) resend = new Resend(process.env.RESEND_API_KEY);
-  return resend;
-}
+/** Friendly sender name shown on the notification email. */
+const FROM_NAME =
+  process.env.NEXT_PUBLIC_EMAIL_FROM_NAME ?? "Innomarks Tech Website";
 
 function subjectFor(lead: Lead): string {
   return `New Lead: ${lead.company_name} — ${lead.budget_range}`;
@@ -73,63 +62,65 @@ function textFor(lead: Lead): string {
   return lines.join("\n");
 }
 
-/** Minimal HTML wrapper so the email renders nicely in Resend's preview. */
-function htmlFor(lead: Lead): string {
-  const row = (label: string, value: string) =>
-    `<tr><td style="padding:6px 14px 6px 0;color:#64748b;font-weight:600;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0;color:#0f172a;vertical-align:top">${value}</td></tr>`;
-
-  const details = [
-    row("Company", lead.company_name),
-    row("Contact", lead.contact_name),
-    row("Email", `<a href="mailto:${lead.email}">${lead.email}</a>`),
-    row("Budget range", lead.budget_range),
-    row("Timeline", lead.timeline),
-    row(
-      "Source",
-      `${lead.source}${lead.source_detail ? ` (${lead.source_detail})` : ""}`
-    ),
-  ].join("");
-
-  return `<div style="font-family:Inter,Arial,sans-serif;max-width:640px">
-  <h2 style="color:#0f172a;margin:0 0 8px">New lead: ${lead.company_name}</h2>
-  <p style="color:#475569;margin:0 0 16px">Submitted via the Project Discovery form on the Innomarks Tech website.</p>
-  <table style="border-collapse:collapse;font-size:14px">${details}</table>
-  <h3 style="color:#0f172a;margin:20px 0 6px">Scope of work</h3>
-  <p style="color:#334155;white-space:pre-wrap;margin:0 0 20px">${lead.scope_of_work}</p>
-  <p style="color:#94a3b8;font-size:12px;margin:0">View and manage this lead in the admin portal.</p>
-</div>`;
-}
-
 /**
- * Send (or stub) the lead notification email.
+ * Send (or stub) the lead notification email via Web3Forms.
  * Never throws — an email problem must not fail the lead submission.
  */
-export async function sendLeadNotification(lead: Lead): Promise<{ sent: boolean; stubbed: boolean }> {
+export async function sendLeadNotification(
+  lead: Lead
+): Promise<{ sent: boolean; stubbed: boolean }> {
   const subject = subjectFor(lead);
-  const client = getResend();
 
-  if (!client) {
-    // ---- Stub mode: no API key configured ------------------------------
+  if (!ACCESS_KEY) {
+    // ---- Stub mode: no access key configured ---------------------------
     console.info(
-      `[email:stub] RESEND_API_KEY not set — would send "${subject}" to ${NOTIFICATION_TO}\n${textFor(lead)}`
+      `[email:stub] NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY not set — would send "${subject}"\n${textFor(lead)}`
     );
     return { sent: false, stubbed: true };
   }
 
-  // ---- Live mode: send through Resend ---------------------------------
+  // ---- Live mode: submit through Web3Forms (from the browser) ----------
   try {
-    const { error } = await client.emails.send({
-      from: EMAIL_FROM,
-      to: [NOTIFICATION_TO],
-      subject,
-      text: textFor(lead),
-      html: htmlFor(lead),
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject,
+        from_name: FROM_NAME,
+        // Web3Forms uses `email` as the reply-to address.
+        email: lead.email,
+        // Human-readable body (Web3Forms renders plain fields as a table).
+        message: textFor(lead),
+        // Structured fields — handy if you later wire up a Web3Forms template.
+        company_name: lead.company_name,
+        contact_name: lead.contact_name,
+        budget_range: lead.budget_range,
+        timeline: lead.timeline,
+        source: lead.source,
+        source_detail: lead.source_detail ?? "",
+        scope_of_work: lead.scope_of_work,
+        submitted_at: new Date(lead.created_at).toISOString(),
+      }),
     });
-    if (error) {
-      console.error("[email] Resend error:", error);
+
+    const data = (await res.json().catch(() => null)) as {
+      success?: boolean;
+      message?: string;
+    } | null;
+
+    if (!res.ok || !data?.success) {
+      console.error(
+        "[email] Web3Forms error:",
+        data?.message ?? `HTTP ${res.status}`
+      );
       return { sent: false, stubbed: false };
     }
-    console.info(`[email] Lead notification sent to ${NOTIFICATION_TO}`);
+
+    console.info("[email] Lead notification sent via Web3Forms.");
     return { sent: true, stubbed: false };
   } catch (err) {
     console.error("[email] Unexpected error sending notification:", err);
