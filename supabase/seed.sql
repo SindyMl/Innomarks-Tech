@@ -31,42 +31,42 @@ select * from (
     ('Honest Auto Repairs (Sample)', 'Sipho Ndlovu', 'sipho@honestautorepairs.co.za',
      'Two workshop branches running on paper job cards. We need a digital job card system with customer SMS updates, parts inventory tracking, and a monthly management report.',
      'R50k–R150k', '1–3 months', 'Referral', null, 'New',
-     now() - interval '1 day' at time zone 'utc'),
+     now() - interval '1 day'),
 
     ('Sunrise Fresh Produce (Sample)', 'Alicia Fourie', 'alicia@sunrisefresh.co.za',
      'Cold-chain temperature data sits in three disconnected loggers. We want a consolidated dashboard with alerts when temperatures drift outside safe ranges, plus weekly export for our auditors.',
      'R50k–R150k', '3–6 months', 'Google Search', null, 'In Review',
-     now() - interval '2 days' at time zone 'utc'),
+     now() - interval '2 days'),
 
     ('Bramley & Co Accounting (Sample)', 'Nathan Bramley', 'nathan@bramleyco.co.za',
      'Client onboarding is entirely manual — scanned documents, retyped details. We''re looking at document capture automation and a secure client portal for document upload.',
      'Under R50k', 'ASAP', 'LinkedIn', null, 'Contacted',
-     now() - interval '4 days' at time zone 'utc'),
+     now() - interval '4 days'),
 
     ('Tshwane Event Group (Sample)', 'Portia Mabaso', 'portia@tshwaneevents.co.za',
      'We organise 30+ events a year. Need a central booking calendar, vendor management database, and post-event feedback analysis to guide next year''s programme.',
      'R150k–R500k', '3–6 months', 'Networking Event', null, 'Proposal Sent',
-     now() - interval '6 days' at time zone 'utc'),
+     now() - interval '6 days'),
 
     ('Karoo Solar Installers (Sample)', 'Daan van der Merwe', 'daan@karoosolar.co.za',
      'Quoting is done in spreadsheets and takes two days per site. We want a guided quoting tool with roof-area calculations, component pricing, and PDF quote generation.',
      'R150k–R500k', '1–3 months', 'Referral', 'Recommended by our solar supplier', 'Negotiation',
-     now() - interval '9 days' at time zone 'utc'),
+     now() - interval '9 days'),
 
     ('Mzansi Coffee Roasters (Sample)', 'Thulani Dube', 'thulani@mzansicoffee.co.za',
      'Retail and wholesale orders clash across WhatsApp, email and phone. We want a single order intake system, automated order confirmations, and a weekly sales dashboard.',
      'R50k–R150k', '1–3 months', 'Instagram', null, 'Won',
-     now() - interval '12 days' at time zone 'utc'),
+     now() - interval '12 days'),
 
     ('Silverline Dental Practice (Sample)', 'Dr. Priya Naidoo', 'priya@silverlinedental.co.za',
      'Patient follow-ups are tracked in a diary. Interested in automated appointment reminders and a simple treatment history view at reception.',
      'Under R50k', 'ASAP', 'Facebook', null, 'Lost',
-     now() - interval '16 days' at time zone 'utc'),
+     now() - interval '16 days'),
 
     ('Garden Route Freight (Sample)', 'Johan Botha', 'johan@gardenroutefreight.co.za',
      'Border paperwork is prepared by hand for every cross-border load. Exploring a document template system with customs checklist automation.',
      'R500k+', '6+ months', 'Other', 'Saw your founder present at a logistics breakfast', 'On Hold',
-     now() - interval '21 days' at time zone 'utc')
+     now() - interval '21 days')
 ) as seed(company_name, contact_name, email, scope_of_work,
           budget_range, timeline, source, source_detail, status, created_at)
 where not exists (select 1 from leads);
