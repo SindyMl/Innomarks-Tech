@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Innomarks Tech logo — circular "iT" mark with the brand's blue→green
- * gradient, plus the wordmark lockup.
+ * Innomarks Tech logo — the official circular "iT" mark (blue→green) plus the
+ * wordmark lockup.
  *
- * Rendered as an inline SVG component (scales crisply, no asset request,
- * tintable via props). `size` controls the mark; the wordmark scales with it.
+ * The mark is served as a transparent PNG (`/logo.png`) so it sits cleanly on
+ * the dark navy chrome. `size` controls the mark; the wordmark scales with it.
  *
  * Props:
  *  - size:   pixel size of the circular mark (default 36)
@@ -21,49 +21,22 @@ interface LogoProps {
 }
 
 export default function Logo({ size = 36, dark = true, href = "/" }: LogoProps) {
-  // Typography inside the mark scales with the circle size.
-  const markText = Math.round(size * 0.52);
-
   const lockup = (
     <span className="inline-flex items-center gap-2.5 group">
-      {/* ---------- Circular "iT" gradient mark ---------- */}
+      {/* ---------- Official circular "iT" mark ---------- */}
       <span
-        className="relative inline-flex items-center justify-center rounded-full bg-accent-gradient shadow-glow
-                   transition-transform duration-300 group-hover:scale-105"
+        className="relative inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
         style={{ width: size, height: size }}
       >
-        <svg
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="Innomarks Tech"
           width={size}
           height={size}
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="absolute inset-0"
-        >
-          {/* Subtle inner ring + gradient shine for a premium finish */}
-          <circle cx="32" cy="32" r="30" stroke="url(#innomarks-ring)" strokeWidth="2" />
-          <path
-            d="M14 24 Q32 18 50 24"
-            stroke="rgba(255,255,255,0.25)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <defs>
-            <linearGradient id="innomarks-ring" x1="0" y1="0" x2="64" y2="64">
-              <stop offset="0%" stopColor="#60a5fa" />
-              <stop offset="60%" stopColor="#22d3ee" />
-              <stop offset="100%" stopColor="#34d399" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <span
-          className="relative font-semibold tracking-tight text-white select-none"
-          style={{ fontSize: markText, lineHeight: 1 }}
-        >
-          iT
-        </span>
+          className="h-full w-full object-contain"
+          draggable={false}
+        />
       </span>
 
       {/* ---------- Wordmark ---------- */}
@@ -91,7 +64,7 @@ export default function Logo({ size = 36, dark = true, href = "/" }: LogoProps) 
   return href ? (
     <a href={href} aria-label="Innomarks Tech home" className="inline-flex">
       {lockup}
-      </a>
+    </a>
   ) : (
     lockup
   );
