@@ -70,7 +70,7 @@ create policy "Authenticated users can update leads"
 -- list of admin emails instead of "any authenticated user", add:
 --
 --   create table admin_emails (email text primary key);
---   insert into admin_emails (email) values ('you@innomarkstech.co.za');
+--   insert into admin_emails (email) values ('chantymulondo@gmail.com');
 --
 --   drop policy "Authenticated users can view leads" on leads;
 --   create policy "Admins can view leads"

@@ -90,6 +90,7 @@ Remove them later with:
 
 1. Dashboard → **Authentication → Users → Add user**.
 2. Enter the team member's email + a password (enable "Auto confirm user").
+   For this project the admin account is **`chantymulondo@gmail.com`**.
 3. Repeat for each person who needs portal access.
 
 That's it — the login page (`/admin/login`) authenticates against Supabase

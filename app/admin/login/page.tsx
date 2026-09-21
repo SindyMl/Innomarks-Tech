@@ -155,7 +155,7 @@ function SignInForm() {
           autoComplete="email"
           required
           className={`input ${error ? "input-error" : ""}`}
-          placeholder="you@innomarkstech.co.za"
+          placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={submitting}
