@@ -39,9 +39,8 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Logo size={40} href="/#top" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              Technology and business consulting that helps you improve
-              efficiency, adopt innovative technologies, and make informed
-              decisions.
+              Marketing and growth services that help you grow your visibility,
+              acquire more customers, and build a brand people remember.
             </p>
             {/* Placeholder socials — swap URLs when official pages go live */}
             <div className="mt-6 flex gap-3">
@@ -101,12 +100,12 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {[
-                "Technology Consulting",
-                "Digital Transformation",
-                "AI & Business Automation",
-                "Data Analytics & Business Intelligence",
-                "Software Development",
-                "IT Governance & Cybersecurity",
+                "Digital Marketing Strategy",
+                "Content & Social Media Marketing",
+                "SEO & Performance Marketing",
+                "Brand & Creative Services",
+                "Marketing Automation & CRM",
+                "Analytics & Reporting",
               ].map((service) => (
                 <li key={service}>
                   <a

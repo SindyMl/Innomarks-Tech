@@ -34,10 +34,10 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">Project Discovery</span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Let&apos;s scope your next move
+                Let&apos;s grow your brand
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-400">
-                Tell us a little about your company and project. We&apos;ll
+                Tell us a little about your brand and your goals. We&apos;ll
                 review your submission and come back with a suggested approach
                 — no obligation, no jargon.
               </p>

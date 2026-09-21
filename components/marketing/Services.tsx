@@ -5,54 +5,54 @@
  */
 const SERVICES = [
   {
-    title: "Technology Consulting",
+    title: "Digital Marketing Strategy",
     description:
-      "Independent, practical advice on technology choices, architecture, and roadmaps — aligned to your business goals and budget, not vendor hype.",
+      "A clear, channel-by-channel plan built around your goals, audience, and budget — so every rand you spend is pointed at measurable growth.",
     icon: (
       /* compass */
       <path d="M12 3 9.7 9.7 3 12l6.7 2.3L12 21l2.3-6.7L21 12l-6.7-2.3L12 3Z" />
     ),
   },
   {
-    title: "Digital Transformation",
+    title: "Content & Social Media Marketing",
     description:
-      "Modernise legacy systems, move to the cloud, and digitise paper processes — sequenced into achievable phases that deliver value early.",
+      "Scroll-stopping content and always-on social that build an audience, spark conversation, and keep your brand top of mind.",
     icon: (
       /* refresh / cycle */
       <path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6" />
     ),
   },
   {
-    title: "AI & Business Automation",
+    title: "SEO & Performance Marketing",
     description:
-      "Identify high-impact use cases for AI and automation, then build them into your workflows — from document processing to intelligent assistants.",
+      "Rank higher, reach further, and convert more — through technical SEO, content, and paid campaigns tuned relentlessly for return on ad spend.",
     icon: (
       /* sparkles / bot */
       <path d="M12 8v8m-4-4h8M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5M18.5 8.5 22 12l-3.5 3.5" />
     ),
   },
   {
-    title: "Data Analytics & Business Intelligence",
+    title: "Brand & Creative Services",
     description:
-      "Consolidate scattered data, model it properly, and surface it through dashboards and reports your team will actually use to decide.",
+      "Positioning, identity, and campaign creative that make your brand instantly recognisable and impossible to ignore.",
     icon: (
       /* bar chart in frame */
       <path d="M4 20V10m5 10V4m5 16v-7m5 7V8M3 21h18M7 21v-4m5 4v-4m5 4v-4" />
     ),
   },
   {
-    title: "Software Development",
+    title: "Marketing Automation & CRM",
     description:
-      "Custom web applications, portals, and integrations — cleanly designed, well-tested, and built to be maintainable long after launch.",
+      "Nurture leads and retain customers on autopilot — email journeys, CRM setup, and workflows that turn interest into loyal revenue.",
     icon: (
       /* code brackets */
       <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16" />
     ),
   },
   {
-    title: "IT Governance & Cybersecurity",
+    title: "Analytics & Reporting",
     description:
-      "Strengthen your security posture and governance frameworks — policies, risk assessments, access control, and compliance readiness.",
+      "Know exactly what's working. We set up tracking, dashboards, and plain-English reports that tie marketing spend to real business results.",
     icon: (
       /* shield */
       <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6L12 3Zm-2.8 9.2 2 2 3.6-3.9" />
@@ -73,12 +73,12 @@ export default function Services() {
         <div className="max-w-2xl">
           <span className="eyebrow">What we do</span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Services built around your outcomes
+            Marketing services built around your growth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
-            Six practice areas, one goal: a more efficient, more capable
-            business. Engage us for a single workstream or as your long-term
-            technology partner.
+            Six practice areas, one goal: more visibility, more customers, and
+            a brand that compounds. Engage us for a single campaign or as your
+            long-term growth partner.
           </p>
         </div>
 

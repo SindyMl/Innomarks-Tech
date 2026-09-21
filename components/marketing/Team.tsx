@@ -10,26 +10,26 @@ const TEAM = [
   {
     initials: "TM",
     name: "Team Member 01",
-    role: "Managing Consultant",
-    bio: "Technology strategist with hands-on delivery experience across the full consulting lifecycle — from discovery and roadmapping to implementation and handover. Placeholder bio — real profile to follow.",
+    role: "Marketing Strategist",
+    bio: "Growth strategist with hands-on experience across the full marketing lifecycle — from audience research and positioning to channel planning and campaign delivery. Placeholder bio — real profile to follow.",
   },
   {
     initials: "TM",
     name: "Team Member 02",
-    role: "Lead Engineer",
-    bio: "Full-stack engineer focused on clean architecture, maintainable software, and pragmatic integrations. Comfortable from database to deployment. Placeholder bio — real profile to follow.",
+    role: "Creative Director",
+    bio: "Creative lead shaping brand identity, campaign concepts, and content that connects — turning strategy into work people actually remember. Placeholder bio — real profile to follow.",
   },
   {
     initials: "TM",
     name: "Team Member 03",
-    role: "Data & AI Specialist",
-    bio: "Data specialist working across analytics, business intelligence, and applied automation — turning scattered data into decisions teams trust. Placeholder bio — real profile to follow.",
+    role: "Performance Marketing Lead",
+    bio: "Performance specialist working across SEO, paid media, and conversion optimisation — obsessing over return on ad spend and the numbers behind every campaign. Placeholder bio — real profile to follow.",
   },
   {
     initials: "TM",
     name: "Team Member 04",
-    role: "Advisory Partner",
-    bio: "Business advisor supporting clients on governance, risk, and cybersecurity posture — bridging the gap between compliance frameworks and day-to-day operations. Placeholder bio — real profile to follow.",
+    role: "Client Growth Partner",
+    bio: "Client partner supporting brands on retention, automation, and long-term growth — bridging the gap between marketing activity and business outcomes. Placeholder bio — real profile to follow.",
   },
 ] as const;
 
@@ -43,8 +43,8 @@ export default function Team() {
             People who&apos;ve done the work
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
-            A compact, senior team — you work with the people who scope your
-            project, not a rotating cast. Profiles below are placeholders
+            A compact, senior team — you work with the people who plan your
+            campaigns, not a rotating cast. Profiles below are placeholders
             pending the official team bios.
           </p>
         </div>

@@ -27,19 +27,20 @@ export default function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-400" />
           </span>
-          Technology &amp; business consulting — Midrand, South Africa
+          Marketing &amp; growth services — Midrand, South Africa
         </div>
 
         {/* Headline */}
         <h1 className="max-w-4xl animate-fade-up text-4xl font-bold leading-[1.1] tracking-tight text-white [animation-delay:80ms] sm:text-5xl lg:text-6xl">
-          Technology &amp; business consulting that{" "}
-          <span className="text-gradient">moves you forward</span>
+          Marketing that grows your brand and{" "}
+          <span className="text-gradient">your bottom line</span>
         </h1>
 
         <p className="mt-6 max-w-2xl animate-fade-up text-base leading-relaxed text-slate-400 [animation-delay:160ms] sm:text-lg">
-          Innomarks Tech (Pty) Ltd helps businesses improve efficiency, adopt
-          innovative technologies, and make informed decisions — from strategy
-          and digital transformation to AI, analytics, software, and security.
+          Innomarks Tech (Pty) Ltd helps businesses grow their visibility,
+          acquire more customers, and build brands people remember — from
+          strategy and content to SEO, performance marketing, automation, and
+          reporting that proves the impact.
         </p>
 
         {/* CTAs */}
@@ -68,16 +69,16 @@ export default function Hero() {
         <dl className="mt-16 grid w-full max-w-3xl animate-fade-up grid-cols-1 gap-4 [animation-delay:320ms] sm:grid-cols-3">
           {[
             {
-              term: "Efficiency",
-              desc: "Streamline operations and cut operational drag",
+              term: "Visibility",
+              desc: "Get found by the customers who are already searching",
             },
             {
-              term: "Innovation",
-              desc: "Adopt the right technology, at the right pace",
+              term: "Growth",
+              desc: "Turn attention into qualified leads and revenue",
             },
             {
-              term: "Insight",
-              desc: "Decide with confidence, backed by data",
+              term: "Impact",
+              desc: "Measure what works and double down with confidence",
             },
           ].map(({ term, desc }) => (
             <div

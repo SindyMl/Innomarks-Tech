@@ -11,25 +11,27 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Innomarks Tech — Technology & Business Consulting",
+    default: "Innomarks Tech — Marketing & Growth Services",
     template: "%s · Innomarks Tech",
   },
   description:
-    "Innomarks Tech (Pty) Ltd is a technology and business consulting division helping businesses improve efficiency, adopt innovative technologies, and make informed decisions.",
+    "Innomarks Tech (Pty) Ltd is a marketing and growth division helping businesses grow their visibility, acquire more customers, and build brands people remember.",
   keywords: [
-    "technology consulting",
-    "digital transformation",
-    "business automation",
-    "data analytics",
-    "software development",
-    "cybersecurity",
+    "digital marketing",
+    "marketing strategy",
+    "content marketing",
+    "social media marketing",
+    "SEO",
+    "performance marketing",
+    "branding",
+    "marketing automation",
     "South Africa",
     "Midrand",
   ],
   openGraph: {
-    title: "Innomarks Tech — Technology & Business Consulting",
+    title: "Innomarks Tech — Marketing & Growth Services",
     description:
-      "Technology and business consulting that helps you improve efficiency, adopt innovative technologies, and make informed decisions.",
+      "Marketing and growth services that help you grow your visibility, acquire more customers, and build a brand people remember.",
     type: "website",
     locale: "en_ZA",
   },

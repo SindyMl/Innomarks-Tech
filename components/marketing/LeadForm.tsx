@@ -162,7 +162,7 @@ export default function LeadForm() {
             you within one business day.
           </p>
           <p className="mt-4 text-xs text-slate-500">
-            A confirmation has also been sent to our consulting team. If
+            A confirmation has also been sent to our marketing team. If
             it&apos;s urgent, call us on{" "}
             <a
               href="tel:+27685986184"
@@ -197,7 +197,7 @@ export default function LeadForm() {
             type="text"
             autoComplete="organization"
             className={`input ${errors.company_name ? "input-error" : ""}`}
-            placeholder="Acme Industrial (Pty) Ltd"
+            placeholder="Acme Retail (Pty) Ltd"
             value={form.company_name}
             onChange={(e) => update("company_name", e.target.value)}
             aria-invalid={Boolean(errors.company_name)}

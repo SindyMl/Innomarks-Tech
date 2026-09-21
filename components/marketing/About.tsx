@@ -6,24 +6,24 @@
  */
 const PILLARS = [
   {
-    title: "Improve efficiency",
-    body: "We map how your business actually works, find the friction, and re-engineer processes — so teams spend time on work that matters.",
+    title: "Grow your visibility",
+    body: "We get your brand in front of the right people — through search, social, content, and paid media that earn attention instead of buying it blindly.",
     icon: (
       /* gauge */
       <path d="M12 21a9 9 0 1 1 9-9m-9 0 4.5-4.5M4.6 17.4A9 9 0 0 1 3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9 9 9 0 0 1-1.6 5.4" />
     ),
   },
   {
-    title: "Adopt innovative technology",
-    body: "From cloud and automation to applied AI, we help you choose and implement technology that fits your reality — not the other way around.",
+    title: "Acquire more customers",
+    body: "From first click to closed deal, we build funnels and campaigns that turn interest into qualified leads — and leads into loyal customers.",
     icon: (
       /* spark / cpu */
       <path d="M12 3v3m0 12v3m9-9h-3M6 12H3m13.5-6.5L15 8M9 16l-2.5 2.5M15 16l2.5 2.5M6.5 5.5L9 8m-1 4a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z" />
     ),
   },
   {
-    title: "Make informed decisions",
-    body: "Good decisions come from good information. We build dashboards, reports and models that turn scattered data into clear direction.",
+    title: "Prove the impact",
+    body: "Good marketing is measurable. We track every channel and report in plain English, so you always know what's driving growth and where to invest next.",
     icon: (
       /* chart */
       <path d="M4 20V10m5 10V4m5 16v-7m5 7V8M2 20h20" />
@@ -40,20 +40,19 @@ export default function About() {
           <div className="lg:col-span-7">
             <span className="eyebrow">About Innomarks Tech</span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              A consulting division built for practical transformation
+              A marketing partner built for measurable growth
             </h2>
             <p className="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg">
-              Innomarks Tech (Pty) Ltd is a technology and business consulting
-              division helping businesses improve efficiency, adopt innovative
-              technologies, and make informed decisions. We combine business
-              acumen with hands-on engineering — so strategy doesn&apos;t stall
-              at the PowerPoint stage.
+              Innomarks Tech (Pty) Ltd is a marketing and growth division
+              helping businesses grow their visibility, acquire more customers,
+              and build brands people remember. We combine creative thinking
+              with performance discipline — so campaigns don&apos;t just look
+              good, they deliver results you can see in the numbers.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Whether you&apos;re automating a manual process, modernising
-              legacy systems, unlocking insights from your data, or
-              strengthening your governance and security posture, we meet you
-              where you are and move at the pace your business can absorb.
+              Whether you&apos;re launching a brand, filling your pipeline,
+              sharpening your SEO, or scaling paid campaigns, we meet you where
+              you are and grow at the pace your business can sustain.
             </p>
 
             {/* Value pillars */}
@@ -103,17 +102,17 @@ export default function About() {
                   {
                     step: "01",
                     title: "Discover",
-                    text: "A structured discovery session to understand your goals, systems, and constraints.",
+                    text: "A structured discovery session to understand your brand, audience, goals, and what success looks like.",
                   },
                   {
                     step: "02",
-                    title: "Design",
-                    text: "A pragmatic roadmap — scoped, sequenced, and priced against real business value.",
+                    title: "Strategize",
+                    text: "A channel-by-channel plan — scoped, sequenced, and prioritised against real growth potential.",
                   },
                   {
                     step: "03",
-                    title: "Deliver",
-                    text: "Hands-on implementation with regular checkpoints, knowledge transfer, and support.",
+                    title: "Execute",
+                    text: "Hands-on delivery with regular reporting, optimisation, and clear visibility on what's working.",
                   },
                 ].map((item) => (
                   <li key={item.step} className="flex gap-4">

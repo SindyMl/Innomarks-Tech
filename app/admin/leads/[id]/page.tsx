@@ -92,7 +92,7 @@ export default async function LeadDetailPage({
           068 598 6184 (office)
         </a>
       ),
-      hint: "Office line — ask for the consulting team",
+      hint: "Office line — ask for the marketing team",
     },
     { label: "Budget range", value: lead.budget_range },
     { label: "Timeline", value: lead.timeline },

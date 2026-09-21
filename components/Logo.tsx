@@ -82,7 +82,7 @@ export default function Logo({ size = 36, dark = true, href = "/" }: LogoProps) 
           }`}
           style={{ fontSize: Math.max(8, size * 0.2) }}
         >
-          Consulting
+          Marketing
         </span>
       </span>
     </span>

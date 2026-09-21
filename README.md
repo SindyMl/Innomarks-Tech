@@ -1,7 +1,7 @@
 # Innomarks Tech — Public Site + Internal Lead Portal
 
-A production-ready MVP for **Innomarks Tech (Pty) Ltd**, a technology and business
-consulting division. The project has two parts:
+A production-ready MVP for **Innomarks Tech (Pty) Ltd**, a marketing and growth
+services division. The project has two parts:
 
 1. **Public marketing site** (`/`) — hero, about, services, team, and a
    "Project Discovery" lead-capture form.
