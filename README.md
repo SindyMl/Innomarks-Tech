@@ -1,4 +1,4 @@
-# Innomarks Tech
+# Innomarks Tech Competition Website
 
 **A production-ready marketing platform and lead-management system for Innomarks Tech (Pty) Ltd.**
 
