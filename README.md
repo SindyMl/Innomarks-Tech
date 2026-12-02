@@ -163,4 +163,4 @@ Innomarks Tech demonstrates practical full-stack development across:
 
 ---
 
-**Innomarks Tech (Pty) Ltd** · Whitby Manor Office Estate, 167 14th Road, Noordwyk, Midrand · [068 598 6184](tel:+27685986184) · [info@innomarkstech.co.za](mailto:info@innomarkstech.co.za)
+Innomarks did not get to see this final product because i was not informed of the deadline for the competition even though i asked multiple times
